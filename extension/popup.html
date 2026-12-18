@@ -27,31 +27,33 @@
         </div>
       </div>
 
-      <div id="hint" class="hint hidden"></div>
+      <!-- Shown when something goes wrong: what happened, what to do next, and
+           (collapsed) the raw log for a bug report. -->
+      <div id="help" class="help hidden" role="alert">
+        <div class="help-title" id="helpTitle"></div>
+        <p class="help-why" id="helpWhy"></p>
+        <div class="help-todo">What to do</div>
+        <ol class="help-steps" id="helpSteps"></ol>
 
-      <div id="install" class="install hidden">
-        <div class="install-title" id="installTitle">Backend not running</div>
-        <p class="install-sub" id="installSub">
-          Chrome's traffic is not routed until the local proxy is installed. One-time setup:
-        </p>
+        <div id="helpCmdWrap" class="cmd hidden"><code id="helpCmd"></code><button id="copyCmd" type="button">Copy</button></div>
+        <a id="helpLink" class="btn hidden" href="#" target="_blank" rel="noopener"></a>
 
-        <div class="opt">
-          <div class="opt-h">Install the local proxy</div>
-          <div class="opt-d" id="permDesc">Install once. After that the toggle starts it automatically and it survives reboots.</div>
-          <a id="permBtn" class="btn hidden" href="#" target="_blank" rel="noopener">Get the installer</a>
-          <div id="permCmdWrap" class="cmd hidden"><code id="permCmd"></code><button id="copyPerm" type="button">Copy</button></div>
+        <div class="help-actions">
+          <button id="retry" class="btn" type="button">Try again</button>
+          <button id="helpSettings" class="btn-ghost hidden" type="button">Open settings</button>
         </div>
 
-        <div id="diag" class="diag hidden">
-          <div class="diag-h">Why it didn't turn on <button id="copyDiag" type="button">Copy</button></div>
+        <details id="diag" class="diag hidden">
+          <summary>Show technical details</summary>
+          <div class="diag-h">Log for bug reports <button id="copyDiag" type="button">Copy</button></div>
           <pre id="diagText"></pre>
-        </div>
+        </details>
       </div>
 
       <div class="footer">
         <span id="endpoint">127.0.0.1:1080</span>
         <span class="footer-links">
-          <a id="showInstall" href="#">Install</a>
+          <a id="showInstall" href="#">Setup help</a>
           <a id="openOptions" href="#">Settings</a>
         </span>
       </div>
